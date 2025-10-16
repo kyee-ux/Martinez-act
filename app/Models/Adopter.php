@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Adopter extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['pet_id', 'name', 'contact'];
+
+    public function pet()
+    {
+        return $this->belongsTo(Pets::class);
+    }
+}
